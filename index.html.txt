@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Character Counter for Textarea</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="counter-container">
+    <h3>Live Character Counter</h3>
+    <textarea id="text-input" placeholder="Start typing..."></textarea>
+    <div class="char-count">
+      Characters: <span id="char-count">0</span> <br>
+      Words: <span id="word-count">0</span> <br>
+      Numeric Digits: <span id="numeric-count">0</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+body {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 10px;
+}
+.counter-container {
+  border: 1px solid #333;
+  padding: 15px;
+  margin-bottom: 30px;
+}
+textarea {
+  width: 100%;
+  height: 100px;
+  font-size: 16px;
+  padding: 8px;
+  box-sizing: border-box;
+  resize: vertical;
+}
+.char-count {
+  font-weight: bold;
+  margin-top: 8px;
+}
+const textarea = document.getElementById('text-input');
+const charCount = document.getElementById('char-count');
+const wordCount = document.getElementById('word-count');
+const numericCount = document.getElementById('numeric-count');
+
+textarea.addEventListener('input', () => {
+  const text = textarea.value;
+
+  // Character count
+  charCount.textContent = text.length;
+
+  // Word count (splitting by spaces & filtering empty)
+  const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+  wordCount.textContent = text.trim() === '' ? 0 : words.length;
+
+  // Numeric digits count
+  const numbers = text.match(/\d/g);
+  numericCount.textContent = numbers ? numbers.length : 0;
+});
